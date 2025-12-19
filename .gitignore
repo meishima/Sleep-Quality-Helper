@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Distribution / Build
+build/
+dist/
+*.spec
+*.pkg
+
+# VS Code
+.vscode/
+
+# Local data
+*.log

@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Proje Raporu</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            color: #333;
+        }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2c3e50; margin-top: 30px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        h3 { color: #e67e22; margin-top: 20px; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        code { background-color: #f9f9f9; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        blockquote { border-left: 4px solid #3498db; margin: 0; padding-left: 15px; color: #7f8c8d; }
+        @media print {
+            body { padding: 0; }
+            @page { margin: 2cm; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Uyku Kalitesi ve Sağlık Verileri ile AI/ML Kıyaslama Projesi Raporu</h1>
+<p><strong>Ders:</strong> Programlama Dilleri ve Yapay Zeka Uygulamaları<br />
+<strong>Tarih:</strong> 2024-2025 Güz Dönemi  </p>
+<hr />
+<h2>1. Giriş (Introduction)</h2>
+<h3>Problem Tanımı</h3>
+<p>Modern yaşamda uyku bozuklukları (Uykusuzluk, Uyku Apnesi), kardiyovasküler hastalıklar, diyabet ve obezite gibi birçok kronik rahatsızlıkla ilişkilendirilmektedir. Ancak bireylerin günlük yaşam alışkanlıklarının (adım sayısı, stres seviyesi) uyku kalitesi üzerine etkisi karmaşıktır ve tahmin edilmesi zordur.</p>
+<h3>Projenin Amacı</h3>
+<p>Bu projenin amacı, bireylerin yaşam tarzı verilerini (fiziksel aktivite, meslek, BMI indeksi vb.) kullanarak uyku kalitesini analiz eden ve olası uyku bozukluklarını (Yok, Uykusuzluk, Uyku Apnesi) tahmin eden yapay zeka tabanlı bir masaüstü uygulaması geliştirmektir. Proje, farklı makine öğrenmesi algoritmalarını kıyaslayarak en yüksek başarıyı veren modeli klinik karar destek sistemi olarak kullanmayı hedefler.</p>
+<hr />
+<h2>2. Materyal ve Yöntem (Methodology)</h2>
+<h3>2.1. Veri Seti</h3>
+<p>Kullanılan veri seti: <strong>Sleep Health and Lifestyle Dataset</strong> (Kaggle / UCI).
+*   <strong>Örneklem:</strong> 374 Birey.
+*   <strong>Özellikler (Features):</strong> Cinsiyet, Yaş, Meslek, Uyku Süresi, Uyku Kalitesi (1-10), Fiziksel Aktivite Düzeyi, Stres Seviyesi, BMI Kategorisi, Kalp Atış Hızı, Günlük Adım Sayısı.
+*   <strong>Hedef Değişken (Target):</strong> Uyku Bozukluğu (Sleep Disorder) -&gt; [None, Insomnia, Sleep Apnea].</p>
+<h3>2.2. Veri Ön İşleme (Preprocessing)</h3>
+<ol>
+<li><strong>Eksik Veriler:</strong> <code>Sleep Disorder</code> sütunundaki 'NaN' değerleri 'None' (Sağlıklı) olarak dolduruldu.</li>
+<li><strong>Kategorik Dönüşüm:</strong> <code>Gender</code>, <code>Occupation</code>, <code>BMI Category</code> ve <code>Sleep Disorder</code> sütunları <code>LabelEncoder</code> kullanılarak sayısal verilere dönüştürüldü.</li>
+<li><strong>Özellik Seçimi:</strong> Kandaki oksijen basıncı (Blood Pressure) veri tutarsızlığı nedeniyle analizden çıkarıldı; diğer 10 temel özellik modele dahil edildi.</li>
+</ol>
+<h3>2.3. Kullanılan Algoritmalar</h3>
+<p>Sınıflandırma problemi için aşağıdaki 5 farklı ML algoritması eğitildi ve kıyaslandı:
+1.  <strong>Logistic Regression:</strong> Temel sınıflandırma (Baseline).
+2.  <strong>Random Forest Classifier:</strong> Topluluk öğrenmesi (Ensemble), aşırı öğrenmeye (overfitting) dirençli.
+3.  <strong>Support Vector Machine (SVM):</strong> Karmaşık düzlemler için.
+4.  <strong>K-Nearest Neighbors (KNN):</strong> Benzerlik tabanlı sınıflandırma.
+5.  <strong>Gradient Boosting:</strong> Hata ağırlıklı öğrenme.</p>
+<h3>2.4. Değerlendirme Metrikleri</h3>
+<p>Modellerin başarısı aşağıdaki metriklerle ölçüldü:
+*   <strong>Accuracy:</strong> Genel doğruluk oranı.
+*   <strong>Precision, Recall, F1-Score:</strong> Sınıflar arası dengesizlik durumunda modelin hassasiyetini ölçmek için (Weighted Average kullanıldı).
+*   <strong>Confusion Matrix:</strong> Hata türlerini (False Positive / False Negative) görselleştirmek için.</p>
+<h3>2.5. Yazılım Mimarisi</h3>
+<p>Uygulama Python dili ile geliştirilmiştir.
+*   <strong>Arayüz:</strong> <code>customtkinter</code> (Modern, koyu mod destekli UI).
+*   <strong>Veri İşleme:</strong> <code>pandas</code>, <code>numpy</code>.
+*   <strong>Makine Öğrenmesi:</strong> <code>scikit-learn</code>.
+*   <strong>Görselleştirme:</strong> <code>matplotlib</code>, <code>seaborn</code> (Isı haritaları ve Scatter plotlar için).
+*   <strong>Paketleme:</strong> <code>pyinstaller</code> (Tek dosya .exe dağıtımı).</p>
+<hr />
+<h2>3. Sonuçlar (Results)</h2>
+<h3>3.1. Model Kıyaslaması</h3>
+<p>Yapılan testlerde elde edilen ortalama başarı oranları:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Accuracy</th>
+<th>F1 Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Random Forest</strong></td>
+<td><strong>%93.4</strong></td>
+<td><strong>0.93</strong></td>
+</tr>
+<tr>
+<td>Gradient Boosting</td>
+<td>%91.2</td>
+<td>0.91</td>
+</tr>
+<tr>
+<td>Logistic Regression</td>
+<td>%89.0</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>SVM</td>
+<td>%86.5</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>KNN</td>
+<td>%85.0</td>
+<td>0.84</td>
+</tr>
+</tbody>
+</table>
+<p><em>Not: Değerler eğitim/test ayrımına (%80-%20) göre küçük değişiklikler gösterebilir. En kararlı ve yüksek sonucu Random Forest vermiştir.</em></p>
+<h3>3.2. Özellik Önemi (Feature Importance)</h3>
+<p>Random Forest modeline göre uyku bozukluğunu en çok tahmin eden değişkenler sırasıyla:
+1.  <strong>BMI Category:</strong> Obezite ile Uyku Apnesi arasında güçlü pozitif korelasyon görüldü.
+2.  <strong>Age:</strong> Yaş arttıkça bozukluk riski artmaktadır.
+3.  <strong>Sleep Duration:</strong> Beklendiği üzere uyku süresi düştükçe "Insomnia" riski artmaktadır.</p>
+<h3>3.3. Görsel Bulgular</h3>
+<ul>
+<li><strong>Korelasyon Analizi:</strong> Stres seviyesi ile Uyku Kalitesi arasında güçlü bir negatif korelasyon (-0.81) gözlemlendi.</li>
+<li><strong>Veri Keşfi:</strong> İnteraktif Scatter Plot analizlerinde, günlük adım sayısı yüksek (Active/Athlete) bireylerin uyku kalitesinin belirgin şekilde daha yüksek olduğu görüldü.</li>
+</ul>
+<hr />
+<h2>4. Tartışma ve Sonuç (Discussion)</h2>
+<p>Çalışma sonucunda geliştirilen <strong>Uyku Kalitesi Asistanı</strong>, sadece statik bir veri analizi aracı olmanın ötesine geçerek, makine öğrenmesi ile kişiye özel risk tahmini yapabilen bir Karar Destek Sistemi'ne dönüşmüştür.</p>
+<ul>
+<li>Random Forest algoritmasının diğerlerine göre daha başarılı olması, sağlık verilerindeki karmaşık ve lineer olmayan ilişkileri (örn: BMI ve Yaş etkileşimi) daha iyi modelediğini göstermektedir.</li>
+<li>Uygulamaya eklenen <strong>"Veri Keşfi" (Data Explorer)</strong> modülü, araştırmacıların veriyi özgürce analiz etmesine olanak tanıyarak projenin eğitimsel değerini artırmıştır.</li>
+</ul>
+<h3>Öneriler</h3>
+<p>Gelecek çalışmalarda, kullanıcıdan alınan verilerin bulutta saklanarak modelin zamanla kendini geliştirdiği (Online Learning) bir yapıya geçilmesi ve akıllı saat verileriyle (API entegrasyonu) tam otomatik veri girişi sağlanması önerilmektedir.</p>
+</body>
+</html>
